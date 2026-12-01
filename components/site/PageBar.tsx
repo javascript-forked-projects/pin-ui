@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import BlocksLink from "@/components/BlocksLink";
+import BlocksLink from "./BlocksLink";
 import ThemeMark from "./ThemeMark";
 import SponsorNavLink from "@/sponsor/SponsorNavLink";
 import MobileMenu from "./MobileMenu";

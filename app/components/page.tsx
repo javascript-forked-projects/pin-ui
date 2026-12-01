@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import LibraryIndex from "@/components/library/LibraryIndex";
+import LibraryIndex from "@/components/catalog/LibraryIndex";
 import { LIBRARY } from "@/components/library/registry";
 import "@/app/hero.css";
 import "@/app/sections.css";

@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { animate, motion, useReducedMotion } from "motion/react";
 import { softSpring } from "@/lib/motion";
-import { enterBlocx } from "../BlocksLink";
+import { enterBlocx } from "@/components/site/BlocksLink";
 
 /**
  * The last cell on the shelf — Figma 422:9 (resting) and 422:20 (hovered).

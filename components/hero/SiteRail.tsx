@@ -1,12 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import BlocksLink from "@/components/BlocksLink";
+import BlocksLink from "@/components/site/BlocksLink";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import ThemeMark from "../ThemeMark";
+import ThemeMark from "@/components/site/ThemeMark";
 import SponsorNavLink from "@/sponsor/SponsorNavLink";
-import MobileMenu from "../MobileMenu";
+import MobileMenu from "@/components/site/MobileMenu";
 import { LINKS } from "@/lib/links";
 import { softSpring } from "@/lib/motion";
 import { useRailed } from "./useRailed";

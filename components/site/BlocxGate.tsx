@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion, type Transition } from "motion/react";
 import { BLOCX_ENTER } from "./BlocksLink";
-import { BLOCX_STAR } from "./blocks/icons";
+import { BLOCX_STAR } from "@/components/blocks/icons";
 import "./blocx-gate.css";
 
 /**

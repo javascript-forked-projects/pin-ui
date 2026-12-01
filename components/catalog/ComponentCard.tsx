@@ -4,7 +4,7 @@ import type React from "react";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "motion/react";
-import { thumbOf, wallOf, type Entry } from "./registry";
+import { thumbOf, wallOf, type Entry } from "@/components/library/registry";
 import CreatorDot from "./CreatorDot";
 
 /**

@@ -39,6 +39,8 @@ export type EntryDocs = {
     pin?: string;
     /** The designer's own site, credited after the pin. */
     credit?: { label: string; href: string };
+    /** Set false for a port of an open-source project rather than a pin: the Pinterest line is left out. */
+    fromPinterest?: boolean;
   };
 };
 
@@ -46,6 +48,106 @@ export type EntryDocs = {
 export type FullEntry = Entry & EntryDocs;
 
 const DOCS: Record<string, EntryDocs> = {
+  "cloth-select": {
+    tagline: "A select whose menu falls out of the trigger like a sheet of cloth, and stretches when you pull it.",
+    blurb:
+      "Open it and the menu tumbles out of the trigger bunched like an accordion, swings, and settles flat into an ordinary list. Close it and the sheet is yanked back up into the trigger. Once it is open, press anywhere on the menu and drag: the fabric stretches toward your hand from its pinned top edge, then recoils and wobbles flat when you let go.",
+    highlights: ["Real cloth physics", "Grab and stretch it", "Pixel-exact hand-off", "A full listbox underneath"],
+    usage: `import ClothSelect from "@/components/pinui/ClothSelect";
+
+<ClothSelect options={["Small", "Medium", "Large"]} onChange={setSize} />`,
+    props: [
+      { name: "options", type: "string[]", fallback: "age ranges", note: "The choices, as labels. Six fit without scrolling; more scroll inside the menu." },
+      { name: "placeholder", type: "string", fallback: "\"Select your age range\"", note: "What the trigger reads before a choice, and the list's accessible name." },
+      { name: "defaultValue", type: "string | null", fallback: "null", note: "The option selected when it mounts." },
+      { name: "onChange", type: "(value: string) => void", note: "Called with the option picked." },
+      { name: "onOpenChange", type: "(open: boolean) => void", note: "Called as the menu opens and closes." },
+      { name: "theme", type: "\"light\" | \"dark\"", fallback: "\"light\"", note: "Zinc on white, or on near-black. The cloth is painted from the same styles, so it matches either." },
+    ],
+    files: [
+      { name: "ClothSelect.tsx", lang: "tsx" },
+      { name: "cloth-select-engine.ts", lang: "tsx" },
+      { name: "cloth-select.css", lang: "css" },
+    ],
+    info: {
+      paragraphs: [
+        "The menu is a Verlet cloth: a grid of points pinned along its top edge, with a rigid weft so it keeps its width and a warp that resists only stretching, so it can bunch and crumple but never sag longer than it is. It opens folded like an accordion under the trigger and falls under gravity with a gentle pull back toward flat; it closes with gravity turned upside down. The physics runs in fixed 1/120s steps against the wall clock, so a slow frame never stretches the motion.",
+        "What falls is the real menu. Just before it moves, the live panel is rasterised from its computed styles — the same fonts, colours, radii and scroll position — onto a WebGL mesh lit by its own folds, so the moment it lands flat the canvas hides and the ordinary list underneath takes over in the same frame. Moving the cursor through the falling sheet pushes it like wind.",
+        "Underneath it is a plain listbox: arrows, Home and End, Page keys, type-ahead, Enter to pick and Escape to close, and any key or click mid-fall snaps it flat. On a touch screen a vertical swipe scrolls the list and a sideways drag grabs the cloth. Without WebGL, or with reduced motion, it simply opens and closes.",
+      ],
+    },
+    origin: { label: "Folder · Drop down" },
+  },
+  "boarding-pass": {
+    tagline: "A boarding pass you tear to board: the ticket turns into particles that fold into a plane and take off.",
+    blurb:
+      "Grab the stub and pull: the paper bridges along the perforation stretch into fibres and snap one by one, so the tear runs along the line as you pull. Let go and the whole pass dissolves into particles, each where its ink was, which swirl onto the hull of a little airliner. The plane solidifies, winds up and takes off on a climbing turn toward you, trailing contrails, with a synthesised sound design to match. Then it prints you a new pass.",
+    highlights: ["Tear it, fibre by fibre", "Ticket into plane", "Synthesised sound", "Ready before the tear"],
+    dependencies: ["motion", "three"],
+    usage: `import BoardingPass from "@/components/pinui/BoardingPass";
+
+<BoardingPass theme={theme} />`,
+    props: [
+      { name: "flight", type: "Flight", fallback: "CDG → FLR", note: "What is printed: the two airports with their cities, times and dates, the duration and stops, boarding time, terminal, gate, flight, passenger, seat and cabin." },
+      { name: "theme", type: "\"light\" | \"dark\"", fallback: "\"dark\"", note: "The caption under the pass. The pass is white paper on either; on light it gets a hairline edge." },
+      { name: "sound", type: "boolean", fallback: "true", note: "The synthesised sound design. It only ever answers your own gestures." },
+    ],
+    files: [
+      { name: "BoardingPass.tsx", lang: "tsx" },
+      { name: "boarding-pass-tear.tsx", lang: "tsx" },
+      { name: "boarding-pass-layout.ts", lang: "tsx" },
+      { name: "boarding-pass-flight.ts", lang: "tsx" },
+      { name: "boarding-pass-sound.ts", lang: "tsx" },
+      { name: "boarding-pass.css", lang: "css" },
+    ],
+    info: {
+      paragraphs: [
+        "The stub hangs on 35 paper bridges between punched holes. Pull it and it pivots about the far end of the perforation; every bridge stretches into two fibres that thin as they go, and snaps once it is pulled past its limit, jolting the body a little. The ones nearest the pivot hold longest, so the tear runs along the line. Pull it free and let go, and the stub is handed off exactly where you left it rather than dropped.",
+        "The pass is one draw list, printed twice: as the DOM you read and tear, and onto a canvas the particles are sampled from, so the 30,000 particles start pixel for pixel on the ink. They are paired with points on the plane's hull by their order along its heading, so the top of the pass flows into the nose and the stub into the tail, and every particle's whole flight is evaluated on the GPU from one clock. The plane itself is procedural — a lathed fuselage, extruded wings and tail, engines and glazing — and its takeoff is a climbing turn whose bank comes from the turn rate, like a real coordinated turn.",
+        "All of that is prepared when the pass mounts — the font loaded, the pass rasterised, the hull sampled, the shaders compiled, three.js fetched in its own chunk — so the tear never hitches. The sound is synthesised with Web Audio on the same timeline: fibre ticks panned along the tear, the rip, a glitter of pentatonic grains, a lock-in chord as the hull solidifies, then engines spooling into a Doppler flyby. Without WebGL, or with reduced motion, the stub still tears and the pass is simply reprinted.",
+      ],
+    },
+    origin: { label: "Folder · Aeroplane ticket" },
+  },
+  unfold: {
+    tagline: "A paper pop-up book of Minecraft worlds that folds open, room by room.",
+    blurb:
+      "Open the cover and four rooms fold out one at a time, each a little papercraft diorama: tiled block walls, a block floor, and voxel builds that rise out of the page as the room comes to the front. There are two books — Biomes, with the Plains, a Desert, a Snowy Taiga and a Cherry Grove, and Portals, from a lit nether portal through the Nether and the End to the Deep Dark.",
+    highlights: ["A real pop-up mechanism", "Two books, eight rooms", "Drawn entirely in code", "Drag, arrows or hotbar"],
+    dependencies: ["three", "@react-three/fiber", "@react-three/drei"],
+    usage: `import Unfold from "@/components/pinui/Unfold";
+
+<Unfold fill />`,
+    props: [
+      { name: "defaultBook", type: "\"biomes\" | \"portals\"", fallback: "\"biomes\"", note: "The book on the table when it mounts. The other one bakes quietly while you look at the first." },
+      { name: "fill", type: "boolean", fallback: "false", note: "Take the container's whole box. Without it the scene is 600px tall." },
+    ],
+    files: [
+      { name: "Unfold.tsx", lang: "tsx" },
+      { name: "unfold-book.tsx", lang: "tsx" },
+      { name: "unfold-fold.ts", lang: "tsx" },
+      { name: "unfold-worlds.ts", lang: "tsx" },
+      { name: "unfold-blocks.ts", lang: "tsx" },
+      { name: "unfold-pixel.ts", lang: "tsx" },
+      { name: "unfold-voxel.ts", lang: "tsx" },
+      { name: "unfold-sketch.ts", lang: "tsx" },
+      { name: "unfold-paper.ts", lang: "tsx" },
+      { name: "unfold-textures.ts", lang: "tsx" },
+      { name: "unfold-dragon.ts", lang: "tsx" },
+      { name: "unfold-model.ts", lang: "tsx" },
+      { name: "unfold.css", lang: "css" },
+    ],
+    info: {
+      paragraphs: [
+        "It is a real pop-up mechanism, worked out in code. Every page hinges on one spine, and two neighbouring pages make a room. The room in front always opens to a right angle; the rest of the half circle is shared out between the others, the nearest getting the most, so far rooms fold flat into stacks on either side, and turning to the next room just moves which one gets the 90°.",
+        "Each floor is a square of paper creased on its diagonal, one half glued to each wall. At 90° it lies flat; as the walls close the crease rises like a tent; shut, it stands straight up between the pages. Nothing animates it by hand: the crease's tip is simply the point that stays the right distance from both walls. The builds stand up only once their room is fully open, and fold flat again the moment it starts to close — a page turn waits for them.",
+        "There are no images. The 16×16 block textures, the voxel builds — down to an ender dragon with moving joints — and both books are drawn in code as it mounts, in small chunks so nothing stalls, and every surface starts as ink line art and washes with colour as its room comes to the front. Drag sideways or use the arrows, the hotbar, the arrow keys or 1–4; Enter opens it, Escape closes it and M swaps books, while it has focus. Off screen, it stops drawing.",
+      ],
+      /* an open-source port, not a Pinterest pin: the source line credits it instead */
+      fromPinterest: false,
+    },
+    origin: { label: "unfold by Dakshi (MIT)", href: "https://github.com/Dksie09/unfold" },
+  },
   "cover-drop": {
     tagline: "A cover field you fill by dropping a photo in, and the photo rebuilds itself grain by grain.",
     blurb:
@@ -53,7 +155,7 @@ const DOCS: Record<string, EntryDocs> = {
     highlights: ["One grain per pixel cell", "Drag, tap or drop a file", "Three effects", "Reverses into its slot"],
     /* plain React and a 2D canvas: nothing to install */
     dependencies: [],
-    usage: `import CoverDrop from "@/components/library/CoverDrop";
+    usage: `import CoverDrop from "@/components/pinui/CoverDrop";
 
 <CoverDrop effect="burst" onChange={setCover} />`,
     props: [
@@ -85,7 +187,7 @@ const DOCS: Record<string, EntryDocs> = {
     highlights: ["Aim, then sling", "A spring in every bar", "Fixed-step physics", "Fits any width"],
     /* plain React and requestAnimationFrame: nothing to install */
     dependencies: [],
-    usage: `import SlingSlider from "@/components/library/SlingSlider";
+    usage: `import SlingSlider from "@/components/pinui/SlingSlider";
 
 <SlingSlider defaultValue={36} onChange={setValue} />`,
     props: [
@@ -113,7 +215,7 @@ const DOCS: Record<string, EntryDocs> = {
     blurb:
       "An Activity heatmap and a Content card on a soft peach field, with four collaborators at work on them. Two paint the heatmap, one drags a corner radius handle on the artwork and one sweeps a selection across the title, each cursor travelling on a spring the way a hand moves a mouse. Everything they do, you can do too: paint the heatmap, drag the artwork's corners round, recolour it, and select and rewrite its title.",
     highlights: ["Four live cursors", "Drag the corner radius", "Rewrite the title", "Stacks on a phone"],
-    usage: `import PresenceCards from "@/components/library/PresenceCards";
+    usage: `import PresenceCards from "@/components/pinui/PresenceCards";
 
 <PresenceCards theme={theme} />`,
     props: [
@@ -141,7 +243,7 @@ const DOCS: Record<string, EntryDocs> = {
     highlights: ["Droplet, Rain and Diwali", "Real falling and drag physics", "Coverage is computed, not guessed", "Synthesised fireworks"],
     /* plain Web Animations, canvas and Web Audio: nothing to install */
     dependencies: [],
-    usage: `import ThemeSwitch from "@/components/library/ThemeSwitch";
+    usage: `import ThemeSwitch from "@/components/pinui/ThemeSwitch";
 
 <ThemeSwitch theme={theme} onThemeChange={setTheme} defaultEffect="rain" />`,
     props: [
@@ -171,7 +273,7 @@ const DOCS: Record<string, EntryDocs> = {
     blurb:
       "A small page of a story, set in a serif under a progressive blur at both edges, that you can scroll right there on the card. Press Open and the card's own surface grows into a frosted glass reader, already on the passage you were reading, with those lines flashing once so the eye finds its place. The close button and the toolbar are real liquid glass that bends the light drifting behind them; the type steps up and down without losing your place, and it folds back into the card.",
     highlights: ["Morphs into the reader", "Opens on your passage", "Refracting liquid glass", "Type size keeps your place"],
-    usage: `import ReaderCard from "@/components/library/ReaderCard";
+    usage: `import ReaderCard from "@/components/pinui/ReaderCard";
 
 <ReaderCard theme={theme} onOpenChange={(open) => console.log(open)} />`,
     props: [
@@ -199,7 +301,7 @@ const DOCS: Record<string, EntryDocs> = {
     blurb:
       "A small search pill with a ⌘K hint, resting in the middle of the stage. Focus it and it rises as the same surface grows into a card: a panel of recent searches unfolds under it, each with its own drawn tile, and a row of category chips below. One sheet glides between the rows under the pointer, a trash button slides in with a tooltip, and the chip count rolls as you remove them.",
     highlights: ["Rises and morphs into a card", "⌘K from anywhere", "One gliding hover sheet", "Rolling chip count"],
-    usage: `import SearchCard from "@/components/library/SearchCard";
+    usage: `import SearchCard from "@/components/pinui/SearchCard";
 
 <SearchCard theme={theme} corner={26} rows={3} />`,
     props: [
@@ -226,7 +328,7 @@ const DOCS: Record<string, EntryDocs> = {
     blurb:
       "Each row is a coloured swatch and a grey label held a few pixels apart. Pick one and the two halves accelerate into each other, recoil a hair on contact and settle, the colour wiping across the label the moment they touch. Pick another and the old one's colour leaves through the right before its halves spring apart.",
     highlights: ["Magnetic snap", "Colour wipes in on contact", "Wipes out through the right", "Arrow keys and Escape"],
-    usage: `import SelectionList from "@/components/library/SelectionList";
+    usage: `import SelectionList from "@/components/pinui/SelectionList";
 
 <SelectionList theme={theme} onChange={(index) => console.log(index)} />`,
     props: [
@@ -254,7 +356,7 @@ const DOCS: Record<string, EntryDocs> = {
     blurb:
       "A beige CRT, a mid-tower, a 104-key keyboard, a ball mouse and a CD-R, drawn as one isometric SVG. Type and the keys go down while the text lands in the search box on the screen; drag the mouse and its cable follows while the cursor moves on the CRT; click the jewel case and the disc flies into the drive and AutoPlay opens. It assembles itself piece by piece, and when nobody is touching it, it uses itself.",
     highlights: ["Type on a real keyboard", "Drag the mouse, the cable follows", "CD flies into the drive", "Assembles itself"],
-    usage: `import DeskComputer from "@/components/library/DeskComputer";
+    usage: `import DeskComputer from "@/components/pinui/DeskComputer";
 
 <DeskComputer theme={theme} sound />`,
     props: [
@@ -283,7 +385,7 @@ const DOCS: Record<string, EntryDocs> = {
     blurb:
       "A drop of glass on a moving sky. Tap the mic and it stretches into a recording bar — cancel, a live waveform, send — then gathers the waveform up, spins while it sends, ticks and melts back into a drop. The glass is drawn in WebGL 2: it bends, blurs and splits the sky behind it, and night spreads out from the pill when the theme changes.",
     highlights: ["WebGL 2 liquid glass", "Jelly stretch", "Record, send, done", "Night spreads from the pill"],
-    usage: `import LiquidVoice from "@/components/library/LiquidVoice";
+    usage: `import LiquidVoice from "@/components/pinui/LiquidVoice";
 
 <LiquidVoice theme={theme} onSend={(ms) => console.log("sent", ms)} onCancel={() => console.log("cancelled")} />`,
     props: [
@@ -310,7 +412,7 @@ const DOCS: Record<string, EntryDocs> = {
     blurb:
       "Five colourful folders standing in a cardboard file box, drawn as one SVG. Hover one and it is pulled up by its tab, the flap falls open a beat later and its sheets of paper trail behind on looser springs while its neighbours give way; click for a tug. The whole scene tilts with the pointer, and a theme change cross-fades every face and shadow.",
     highlights: ["Pulled up by the tab", "Trailing paper springs", "Neighbours give way", "Cross-fading theme"],
-    usage: `import FileBox from "@/components/library/FileBox";
+    usage: `import FileBox from "@/components/pinui/FileBox";
 
 <FileBox theme="light" onPull={({ color, position }) => console.log(color, position)} />`,
     props: [
@@ -337,7 +439,7 @@ const DOCS: Record<string, EntryDocs> = {
       "Three keys — cmd, C and V — on a machined aluminium plate, rendered live with three.js's WebGPU renderer. ⌘C copies the current theme; switch it, and ⌘V pastes the copied one back. The keys travel on springs and click, and when the theme flips the one key light sweeps across the back of the pad from a warm sun to a cool moon, dragging the shadow with it.",
     highlights: ["Live WebGPU render", "Copy and paste the theme", "Spring key travel", "Sun-to-moon light sweep"],
     dependencies: ["three@^0.186.1"],
-    usage: `import CopyPastePad from "@/components/library/CopyPastePad";
+    usage: `import CopyPastePad from "@/components/pinui/CopyPastePad";
 
 <CopyPastePad theme={theme} onThemeChange={setTheme} sound />`,
     props: [
@@ -363,7 +465,7 @@ const DOCS: Record<string, EntryDocs> = {
     blurb:
       "A task card with its subtasks hung off one pixel-crisp connector tree. Tick one and its ring fills on a spring while the progress pill counts up and its bar fills; finish them all and the status turns to Done by itself. Priority and Status are coloured pills whose labels roll over as their width follows, and the ⋯ menu completes or resets everything.",
     highlights: ["Pixel-crisp connector tree", "Spring checkboxes", "Status follows progress", "Rolling pill labels"],
-    usage: `import TaskCard from "@/components/library/TaskCard";
+    usage: `import TaskCard from "@/components/pinui/TaskCard";
 
 <TaskCard theme="light" onChange={({ subtasks, priority, status }) => console.log(subtasks, priority, status)} />`,
     props: [
@@ -393,7 +495,7 @@ const DOCS: Record<string, EntryDocs> = {
     blurb:
       "One huge letter on a paper poster — and under the glass it turns out to be printed from rows of tiny characters. The lens carries its own copy of the poster at the zoom you set, so the magnification is real, not a blurred scale. It tilts with its own speed, floats at rest, and its shadow lifts when you hold it; click to push the zoom further.",
     highlights: ["Real magnification", "Micro-type letter", "Outline-trace intro", "Light and dark"],
-    usage: `import Magnify from "@/components/library/Magnify";
+    usage: `import Magnify from "@/components/pinui/Magnify";
 
 <Magnify theme="light" glyph="A" micro="a" onZoomChange={(zoomed) => console.log(zoomed)} />`,
     props: [
@@ -426,7 +528,7 @@ const DOCS: Record<string, EntryDocs> = {
     blurb:
       "The rollout percentage is how far the picture has resolved: drag the slider and the photograph builds itself up — or falls back apart — under your finger. Pick the look of the resolve from the bar under the card: a pixel quadtree, fog, a pencil sketch, a halftone print, a grain dissolve or bleeding ink. The presets share one liquid indicator that stretches into a drop between them.",
     highlights: ["Photo as progress bar", "Six resolve looks", "Liquid preset pill", "1:1 drag, full keyboard"],
-    usage: `import ProgressImage from "@/components/library/ProgressImage";
+    usage: `import ProgressImage from "@/components/pinui/ProgressImage";
 
 <ProgressImage theme="light" src="/your-photo.jpg" onChange={(value) => console.log(value)} />`,
     props: [
@@ -455,7 +557,7 @@ const DOCS: Record<string, EntryDocs> = {
     blurb:
       "Five tilted cards stand behind an Ask anything field — create an image, add a note, create an event, voice mode, analyse docs. Hover one and it lifts and straightens while its neighbours lean away; pick it and the fan sinks behind the field as the action arrives inside it as a chip. Voice turns the field into a recorder with a live, scrolling waveform.",
     highlights: ["Fanned quick actions", "Card to chip", "Voice recorder demo", "Gliding model list"],
-    usage: `import PromptComposer from "@/components/library/PromptComposer";
+    usage: `import PromptComposer from "@/components/pinui/PromptComposer";
 
 <PromptComposer theme="light" onSend={({ text, action, model }) => console.log(text, action, model)} />`,
     props: [
@@ -481,7 +583,7 @@ const DOCS: Record<string, EntryDocs> = {
     blurb:
       "A soft, double-walled month card that opens on today, by the visitor's own clock. The selected day is one red square that glides to whichever date you pick, the big number above rolls a digit at a time, the month name swaps through a blur and the bar fills to how far through the month you are. Tap the month to pick any month and year, or press the little calendar in the corner to tear a page off to the next month.",
     highlights: ["Opens on today", "Gliding selected day", "Month and year picker", "Tear-off month turn"],
-    usage: `import CalendarCard from "@/components/library/CalendarCard";
+    usage: `import CalendarCard from "@/components/pinui/CalendarCard";
 
 <CalendarCard theme="light" onChange={(date) => console.log(date)} />`,
     props: [
@@ -508,7 +610,7 @@ const DOCS: Record<string, EntryDocs> = {
     blurb:
       "A pill of faces that grows into a voice chat card. The faces fly to their seats, the hidden ones rise into the grid after them, the live badge parks in the corner and the count dissolves on the way in — then the whole thing folds back into the pill. One spring drives every piece, so they all land together, each step with its own soft synthesised sound.",
     highlights: ["Shared-surface morph", "Faces fly to their seats", "Live equaliser badges", "Synthesised UI sounds"],
-    usage: `import ChatRoom from "@/components/library/ChatRoom";
+    usage: `import ChatRoom from "@/components/pinui/ChatRoom";
 
 <ChatRoom corner={20} rows={4} theme="light" onJoinChange={(joined) => console.log(joined)} />`,
     props: [
@@ -536,7 +638,7 @@ const DOCS: Record<string, EntryDocs> = {
     blurb:
       "Carry a file over it and the paper dims into ink: eight dashed rings fall into a tunnel that bends toward your pointer while debris spirals in from the rim. Drop it and the hole swallows the file, flashes back to paper and stacks its rings into an upload pill, with a spinner that turns into a drawn check.",
     highlights: ["Magnetic ring tunnel", "Debris spiralling in", "Rings stack into a pill", "Real files or a demo file"],
-    usage: `import DynamicDropZone from "@/components/library/DynamicDropZone";
+    usage: `import DynamicDropZone from "@/components/pinui/DynamicDropZone";
 
 <DynamicDropZone theme="light" onDrop={(files) => console.log(files)} />`,
     props: [
@@ -563,7 +665,7 @@ const DOCS: Record<string, EntryDocs> = {
     blurb:
       "Swap, Buy and Stake on one card. The quote rolls in like an odometer, flipping the pair sends the two token pills gliding past each other, and the token list opens out of its pill through a blur. The button is liquid: light drifts across it, it ripples where you press, shakes when it can't swap and bursts when a swap lands.",
     highlights: ["Odometer quotes", "Pills trade panels on flip", "Liquid button", "Light and dark"],
-    usage: `import SwapCard from "@/components/library/SwapCard";
+    usage: `import SwapCard from "@/components/pinui/SwapCard";
 
 <SwapCard theme="light" onSwap={(trade) => console.log(trade)} />`,
     props: [
@@ -587,7 +689,7 @@ const DOCS: Record<string, EntryDocs> = {
     blurb:
       "The card and its active tab are one liquid shape: switch tabs and the tab slides under the next label, flowing into the card on the way. Rows leave toward where you came from and arrive from where you went, through a blur; the selected row's avatar inverts with a bounce, and the chevron swaps the third tab from an overflow menu.",
     highlights: ["Liquid folder tab", "Direction-aware rows", "Overflow tab menu", "Light and dark"],
-    usage: `import LiquidTabs from "@/components/library/LiquidTabs";
+    usage: `import LiquidTabs from "@/components/pinui/LiquidTabs";
 
 <LiquidTabs corner={20} rows={4} theme="light" onSelect={(item, tab) => console.log(tab, item)} />`,
     props: [
@@ -613,7 +715,7 @@ const DOCS: Record<string, EntryDocs> = {
     blurb:
       "Grab the dial and drag: 96 radial ticks undulate with a travelling wave and trailing comet while the needle sweeps. The season title staggers through a blur, the numbers roll per digit, and the ambient wash breathes with dynamic temperature gradient colors.",
     highlights: ["Travelling wave ticks", "Seasons blur swap", "Dynamic heat wash", "Drag or scroll to dial"],
-    usage: `import ThermalDial from "@/components/library/ThermalDial";
+    usage: `import ThermalDial from "@/components/pinui/ThermalDial";
 
 <ThermalDial defaultValue={38} theme="dark" onChange={(value, season) => console.log(value, season)} />`,
     props: [
@@ -643,7 +745,7 @@ const DOCS: Record<string, EntryDocs> = {
     blurb:
       "A ceramic pendant lamp that drops in on its cord, lands into a stretch and a swing, and switches itself on. Pull the lamp down past the detent to click the light like a pull-chain, or drag the liquid switch with elastic rubber-banding. Turning it on flickers the bulb to life, casting a warm beam and ambient glow.",
     highlights: ["Physics pendulum swing", "Pull-cord chain detent", "Liquid gooey switch", "Bulb warm-up flicker"],
-    usage: `import LampSwitch from "@/components/library/LampSwitch";
+    usage: `import LampSwitch from "@/components/pinui/LampSwitch";
 
 <LampSwitch theme="dark" onToggle={(on) => console.log(on)} />`,
     props: [
@@ -669,7 +771,7 @@ const DOCS: Record<string, EntryDocs> = {
     blurb:
       "A real arcade stick, drawn a pixel at a time. Grab the ball and it follows your hand through an octagonal gate; let go and the return spring overshoots and settles. Four microswitches click as it crosses into each direction, the shaft knocks on the gate, and the spring twangs on release — all synthesised, with haptics on phones and rumble on a gamepad.",
     highlights: ["Rasterised every frame", "Octagonal gate", "Microswitch clicks", "Keys and gamepad"],
-    usage: `import Joystick from "@/components/library/Joystick";
+    usage: `import Joystick from "@/components/pinui/Joystick";
 
 <Joystick theme="light" onSwitch={(direction, on) => console.log(direction, on)} />`,
     props: [
@@ -697,7 +799,7 @@ const DOCS: Record<string, EntryDocs> = {
     blurb:
       "One card, two states. Tap the square and it springs open into a black shell with the forecast sliding out beside it; pick a day and the panel takes its colour while the temperature rolls to the new reading, digit by digit. Every dimension is a custom property, so a tap mid-flight retargets from wherever the card has got to.",
     highlights: ["Square to forecast", "Rolling odometer", "Recolours by day", "Light and dark"],
-    usage: `import Weather from "@/components/library/Weather";
+    usage: `import Weather from "@/components/pinui/Weather";
 
 <Weather city="Los Angeles" theme="light" onSelect={(day) => console.log(day)} />`,
     props: [
@@ -725,7 +827,7 @@ const DOCS: Record<string, EntryDocs> = {
     blurb:
       "Record, pause, save, play back and scrub, on a dark card with a superellipse outline. The waveform is a fixed pool of bars driven by one frame loop, fading into progressive glass at both edges, and every key presses with real travel and a synthesised click. No microphone: the signal is generated, so it works anywhere.",
     highlights: ["Scrub by drag or scroll", "Hold to clear", "Rolling timer", "Light and dark"],
-    usage: `import Recorder from "@/components/library/Recorder";
+    usage: `import Recorder from "@/components/pinui/Recorder";
 
 <Recorder size={360} theme="dark" onSave={(seconds) => console.log(seconds)} />`,
     props: [
@@ -752,7 +854,7 @@ const DOCS: Record<string, EntryDocs> = {
     blurb:
       "One tap runs the ride: hailing, a driver found, the cab at the curb, the trip counting down, and a rating at the end. The corner glyph morphs point for point from a waving person to the cab to a check, gooey blobs burst off the panel at every milestone, and each beat has its own sound — the horn, the door, the engine.",
     highlights: ["Point-for-point morphs", "Gooey milestones", "A cue for every beat", "Light and dark"],
-    usage: `import Taxi from "@/components/library/Taxi";
+    usage: `import Taxi from "@/components/pinui/Taxi";
 
 <Taxi width={300} theme="light" onRate={(stars) => console.log(stars)} />`,
     props: [
@@ -780,7 +882,7 @@ const DOCS: Record<string, EntryDocs> = {
     blurb:
       "Every chip is extruded: its lip is a hard shadow as deep as the chip travels, and a press drives it down by exactly that much while the lip shrinks to match, so it lands on its own edge instead of just shrinking. The selected chip stays pressed in, inverted, a pixel proud of the surface.",
     highlights: ["A real press, not a scale", "Light and dark", "Synthesised clicks", "Arrow-key navigation"],
-    usage: `import Chips from "@/components/library/Chips";
+    usage: `import Chips from "@/components/pinui/Chips";
 
 <Chips corner={20} shadow={50} rows={2} theme="light" />`,
     props: [
@@ -809,7 +911,7 @@ const DOCS: Record<string, EntryDocs> = {
     blurb:
       "Each egg is two clipped copies of one shape, split along a single jagged line that is also the crack's stroke, so an egg always breaks exactly where it cracked. A right code makes the row hop; a wrong one is refused with a shake, the crack draws itself down every shell, and the halves hinge open and tumble away before coming back together, empty.",
     highlights: ["Crack, hinge and tumble", "Light and dark", "One-time-code autofill", "Your own verify"],
-    usage: `import OtpInput from "@/components/library/OtpInput";
+    usage: `import OtpInput from "@/components/pinui/OtpInput";
 
 <OtpInput length={6} verify={(code) => check(code)} theme="light" />`,
     props: [
@@ -839,7 +941,7 @@ const DOCS: Record<string, EntryDocs> = {
     blurb:
       "The header springs the list open. Each row's toggle fills with a gooey drop that turns its plus into a minus, and the face flies from the row into the stack above Add to Project. Every sequence writes its end state down once it has had its time, so a background tab can never leave the card half-open.",
     highlights: ["Gooey plus-to-minus", "Faces fly to the stack", "Paged list", "Light and dark"],
-    usage: `import AddMember from "@/components/library/AddMember";
+    usage: `import AddMember from "@/components/pinui/AddMember";
 
 <AddMember corner={20} rows={4} theme="light" onAdd={(names) => invite(names)} />`,
     props: [
@@ -867,7 +969,7 @@ const DOCS: Record<string, EntryDocs> = {
     blurb:
       "One number drives the whole card. The live block, the time left on it, the playhead and every block's state are read back out of the seconds elapsed, so they cannot disagree — the clock lands on 00:00 on the same tick the playhead reaches the end of its block, and that is what hands over to the next one.",
     highlights: ["Real time by default", "Blocks scaled to length", "Keyboard driven", "Survives a background tab"],
-    usage: `import SessionList from "@/components/library/SessionList";
+    usage: `import SessionList from "@/components/pinui/SessionList";
 
 <SessionList corner={32} rows={4} />`,
     props: [
@@ -895,7 +997,7 @@ const DOCS: Record<string, EntryDocs> = {
     blurb:
       "The balance is held once, in USD. The figure on screen, the preset amounts and the toast are all derived from it through the current rate, so a currency swap can never leave two numbers disagreeing about what the account holds. The selector's blobs are two pills blurred into one by an SVG filter: the head snaps to the row and the tail trails after it.",
     highlights: ["Gooey selection list", "Counter that never skips", "Synthesised cues", "Pointer-tracked glow"],
-    usage: `import BalanceCard from "@/components/library/BalanceCard";
+    usage: `import BalanceCard from "@/components/pinui/BalanceCard";
 
 <BalanceCard balance={3400089.23} currency="USD" />`,
     props: [
@@ -924,7 +1026,7 @@ const DOCS: Record<string, EntryDocs> = {
     blurb:
       "Both growing regions are measured at their natural height and then sprung to it, so neither can be outgrown by its own content. The knob's transform is owned by the drag rather than by a spring, so the pointer is tracked exactly and nothing ever fights over the same property.",
     highlights: ["Measured, not hard-coded", "Drag, or arrow keys", "Gooey heart burst", "A cue for every beat"],
-    usage: `import CartCard from "@/components/library/CartCard";
+    usage: `import CartCard from "@/components/pinui/CartCard";
 
 <CartCard title="Air Force 1 Low Supr…" brand="Nike" price={59} />`,
     props: [

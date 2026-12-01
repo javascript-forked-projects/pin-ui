@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import Barcode from "./Barcode";
-import PinMark from "./PinMark";
+import PinMark from "@/components/site/PinMark";
 import TicketActions from "./TicketActions";
 import TicketShape from "./TicketShape";
 import { issueSpring, spring } from "@/lib/motion";

@@ -2,13 +2,13 @@ import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import { Caveat, Manrope, Newsreader, Tinos } from "next/font/google";
+import { Caveat, Manrope, Newsreader, Roboto_Condensed, Tinos } from "next/font/google";
 import { LINKS } from "@/lib/links";
 import { SITE_URL } from "@/lib/site";
-import FaviconSync from "@/components/FaviconSync";
-import BlocxGate from "@/components/BlocxGate";
-import StarToast from "@/components/StarToast";
-import NoFlashScript from "@/components/NoFlashScript";
+import FaviconSync from "@/components/site/FaviconSync";
+import BlocxGate from "@/components/site/BlocxGate";
+import StarToast from "@/components/site/StarToast";
+import NoFlashScript from "@/components/site/NoFlashScript";
 import {
   DEFAULT_THEME,
   FAVICONS,
@@ -53,6 +53,18 @@ const tinos = Tinos({
   subsets: ["latin"],
   weight: ["400"],
   variable: "--font-tinos",
+  display: "swap",
+  preload: false,
+});
+
+/*
+ * Roboto Condensed prints the Boarding Pass, on the page and in the canvas its
+ * particles are sampled from. A variable, not preloaded, like the faces above.
+ */
+const robotoCondensed = Roboto_Condensed({
+  subsets: ["latin"],
+  weight: ["400", "500", "700"],
+  variable: "--font-roboto-condensed",
   display: "swap",
   preload: false,
 });
@@ -176,7 +188,7 @@ export default function RootLayout({
     /* rendered in the default (dark) face, so the HTML is dark even before — or without — the script */
     <html
       lang="en"
-      className={`${manrope.variable} ${newsreader.variable} ${tinos.variable} ${scribble.variable}`}
+      className={`${manrope.variable} ${newsreader.variable} ${tinos.variable} ${robotoCondensed.variable} ${scribble.variable}`}
       data-pin-theme={DEFAULT_THEME}
       data-scroll-behavior="smooth"
       suppressHydrationWarning

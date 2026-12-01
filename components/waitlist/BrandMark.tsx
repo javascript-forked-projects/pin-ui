@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import PinMark from "./PinMark";
-import ThemeHint from "./ThemeHint";
+import PinMark from "@/components/site/PinMark";
+import ThemeHint from "@/components/site/ThemeHint";
 import { usePinTheme } from "@/lib/theme";
 import { softSpring } from "@/lib/motion";
 

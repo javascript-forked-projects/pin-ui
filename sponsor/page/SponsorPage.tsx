@@ -1,12 +1,12 @@
 import type React from "react";
 import { Suspense } from "react";
-import PageBar from "@/components/PageBar";
+import PageBar from "@/components/site/PageBar";
 import SiteFooter from "@/components/hero/SiteFooter";
 import PlanCheckout from "./PlanCheckout";
 import CheckoutNotice from "./CheckoutNotice";
 import type { SponsorPlan } from "@/sponsor/plans";
 import glow from "@/sponsor/assets/glow.webp";
-import "@/components/library/library.css";
+import "@/components/catalog/library.css";
 import "./sponsor-page.css";
 
 /**

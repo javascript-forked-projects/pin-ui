@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import BlockView from "@/components/blocks/BlockView";
-import { type CodePane } from "@/components/library/CodeBlock";
+import { type CodePane } from "@/components/catalog/CodeBlock";
 import { BLOCKS, SHELF_ORDER, blockBySlug, blocksIn, categoryName, type Block } from "@/lib/blocks";
 import { BLOCK_DOCS } from "@/lib/blockDocs";
 import { BLOCK_INSTALL_DIR, blockMeta } from "@/lib/blockMeta";

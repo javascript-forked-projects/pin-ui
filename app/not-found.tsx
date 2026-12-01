@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import NotFound from "@/components/NotFound";
+import NotFound from "@/components/site/NotFound";
 
 export const metadata: Metadata = {
   title: "Page not found",

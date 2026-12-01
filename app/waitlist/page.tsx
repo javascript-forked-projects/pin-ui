@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import BrandMark from "@/components/BrandMark";
-import MobileMenu from "@/components/MobileMenu";
-import WaitlistStage from "@/components/WaitlistStage";
+import BrandMark from "@/components/waitlist/BrandMark";
+import MobileMenu from "@/components/site/MobileMenu";
+import WaitlistStage from "@/components/waitlist/WaitlistStage";
 import { breadcrumbJsonLd, safeJsonLd } from "@/lib/jsonld";
 import { SITE_URL } from "@/lib/site";
 

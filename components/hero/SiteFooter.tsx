@@ -3,9 +3,9 @@
 import SponsorNavLink from "@/sponsor/SponsorNavLink";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import BlocksLink from "@/components/BlocksLink";
+import BlocksLink from "@/components/site/BlocksLink";
 import { AnimatePresence, motion, useInView, useReducedMotion, useScroll, useTransform, type Transition } from "motion/react";
-import PinMark from "../PinMark";
+import PinMark from "@/components/site/PinMark";
 import { softSpring } from "@/lib/motion";
 import { LINKS } from "@/lib/links";
 import { playKeyDown, playKeyUp } from "@/lib/sound";

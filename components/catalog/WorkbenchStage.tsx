@@ -7,7 +7,7 @@ import InstallBlock from "./InstallBlock";
 import ChipsEditor, { type ChipsSettings } from "./ChipsEditor";
 import RequestChip from "./RequestChip";
 import StageBar from "./StageBar";
-import type { FullEntry } from "./registry-docs";
+import type { FullEntry } from "@/components/library/registry-docs";
 import { LINKS } from "@/lib/links";
 import { setTheme as setSiteTheme, usePinTheme } from "@/lib/theme";
 
@@ -18,38 +18,41 @@ import { setTheme as setSiteTheme, usePinTheme } from "@/lib/theme";
  * exactly as before), and a prefetch from elsewhere on the site is that much
  * lighter too.
  */
-const BalanceCard = dynamic(() => import("./BalanceCard"));
-const CartCard = dynamic(() => import("./CartCard"));
-const SessionList = dynamic(() => import("./SessionList"));
-const Chips = dynamic(() => import("./Chips"));
-const OtpInput = dynamic(() => import("./OtpInput"));
-const AddMember = dynamic(() => import("./AddMember"));
-const Weather = dynamic(() => import("./Weather"));
-const Recorder = dynamic(() => import("./Recorder"));
-const Taxi = dynamic(() => import("./Taxi"));
-const Joystick = dynamic(() => import("./Joystick"));
-const LiquidTabs = dynamic(() => import("./LiquidTabs"));
-const ThermalDial = dynamic(() => import("./ThermalDial"));
-const LampSwitch = dynamic(() => import("./LampSwitch"));
-const ChatRoom = dynamic(() => import("./ChatRoom"));
-const DynamicDropZone = dynamic(() => import("./DynamicDropZone"));
-const SwapCard = dynamic(() => import("./SwapCard"));
-const CalendarCard = dynamic(() => import("./CalendarCard"));
-const PromptComposer = dynamic(() => import("./PromptComposer"));
-const ProgressImage = dynamic(() => import("./ProgressImage"));
-const Magnify = dynamic(() => import("./Magnify"));
-const TaskCard = dynamic(() => import("./TaskCard"));
-const CopyPastePad = dynamic(() => import("./CopyPastePad"));
-const FileBox = dynamic(() => import("./FileBox"));
-const DeskComputer = dynamic(() => import("./DeskComputer"));
-const LiquidVoice = dynamic(() => import("./LiquidVoice"));
-const SelectionList = dynamic(() => import("./SelectionList"));
-const SearchCard = dynamic(() => import("./SearchCard"));
-const ReaderCard = dynamic(() => import("./ReaderCard"));
-const ThemeSwitch = dynamic(() => import("./ThemeSwitch"));
-const PresenceCards = dynamic(() => import("./PresenceCards"));
-const SlingSlider = dynamic(() => import("./SlingSlider"));
-const CoverDrop = dynamic(() => import("./CoverDrop"));
+const BalanceCard = dynamic(() => import("@/components/library/balance-card/BalanceCard"));
+const CartCard = dynamic(() => import("@/components/library/cart-card/CartCard"));
+const SessionList = dynamic(() => import("@/components/library/session-list/SessionList"));
+const Chips = dynamic(() => import("@/components/library/chips/Chips"));
+const OtpInput = dynamic(() => import("@/components/library/otp-input/OtpInput"));
+const AddMember = dynamic(() => import("@/components/library/add-member/AddMember"));
+const Weather = dynamic(() => import("@/components/library/weather/Weather"));
+const Recorder = dynamic(() => import("@/components/library/recorder/Recorder"));
+const Taxi = dynamic(() => import("@/components/library/taxi/Taxi"));
+const Joystick = dynamic(() => import("@/components/library/joystick/Joystick"));
+const LiquidTabs = dynamic(() => import("@/components/library/liquid-tabs/LiquidTabs"));
+const ThermalDial = dynamic(() => import("@/components/library/thermal-dial/ThermalDial"));
+const LampSwitch = dynamic(() => import("@/components/library/lamp-switch/LampSwitch"));
+const ChatRoom = dynamic(() => import("@/components/library/chat-room/ChatRoom"));
+const DynamicDropZone = dynamic(() => import("@/components/library/dynamic-drop-zone/DynamicDropZone"));
+const SwapCard = dynamic(() => import("@/components/library/swap-card/SwapCard"));
+const CalendarCard = dynamic(() => import("@/components/library/calendar-card/CalendarCard"));
+const PromptComposer = dynamic(() => import("@/components/library/prompt-composer/PromptComposer"));
+const ProgressImage = dynamic(() => import("@/components/library/progress-image/ProgressImage"));
+const Magnify = dynamic(() => import("@/components/library/magnify/Magnify"));
+const TaskCard = dynamic(() => import("@/components/library/task-card/TaskCard"));
+const CopyPastePad = dynamic(() => import("@/components/library/copy-paste-pad/CopyPastePad"));
+const FileBox = dynamic(() => import("@/components/library/file-box/FileBox"));
+const DeskComputer = dynamic(() => import("@/components/library/desk-computer/DeskComputer"));
+const LiquidVoice = dynamic(() => import("@/components/library/liquid-voice/LiquidVoice"));
+const SelectionList = dynamic(() => import("@/components/library/selection-list/SelectionList"));
+const SearchCard = dynamic(() => import("@/components/library/search-card/SearchCard"));
+const ReaderCard = dynamic(() => import("@/components/library/reader-card/ReaderCard"));
+const ThemeSwitch = dynamic(() => import("@/components/library/theme-switch/ThemeSwitch"));
+const PresenceCards = dynamic(() => import("@/components/library/presence-cards/PresenceCards"));
+const SlingSlider = dynamic(() => import("@/components/library/sling-slider/SlingSlider"));
+const CoverDrop = dynamic(() => import("@/components/library/cover-drop/CoverDrop"));
+const ClothSelect = dynamic(() => import("@/components/library/cloth-select/ClothSelect"));
+const BoardingPass = dynamic(() => import("@/components/library/boarding-pass/BoardingPass"));
+const Unfold = dynamic(() => import("@/components/library/unfold/Unfold"));
 
 /**
  * The stage — Figma 345:21.
@@ -154,6 +157,14 @@ export default function WorkbenchStage({
           {entry.slug === "presence-cards" && <PresenceCards theme={theme} fill />}
           {entry.slug === "sling-slider" && <SlingSlider theme={theme} />}
           {entry.slug === "cover-drop" && <CoverDrop theme={theme} showEffects />}
+          {/* the menu falls 270px below its trigger: the column keeps that room, so the stage centres the open select */}
+          {entry.slug === "cloth-select" && (
+            <div style={{ width: 300, maxWidth: "100%", paddingBottom: 270 }}>
+              <ClothSelect theme={theme} />
+            </div>
+          )}
+          {entry.slug === "boarding-pass" && <BoardingPass theme={theme} sound={sound} />}
+          {entry.slug === "unfold" && <Unfold fill />}
           {/* the switch is real: once its effect has covered the scene, the site's own theme follows */}
           {entry.slug === "theme-switch" && (
             <ThemeSwitch
@@ -281,7 +292,7 @@ export default function WorkbenchStage({
                 An original has no pin to credit: its maker is credited by the
                 dot beside its name instead, so the Pinterest line is left out.
               */}
-              {!entry.creator && (
+              {!entry.creator && entry.info.fromPinterest !== false && (
                 <p className="wbinfo__credit">
                   Inspired from Pinterest —{" "}
                   <a

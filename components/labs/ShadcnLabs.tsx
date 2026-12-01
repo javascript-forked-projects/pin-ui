@@ -3,13 +3,13 @@
 import type React from "react";
 import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
-import PageBar from "@/components/PageBar";
-import PinMark from "@/components/PinMark";
+import PageBar from "@/components/site/PageBar";
+import PinMark from "@/components/site/PinMark";
 import { usePinTheme } from "@/lib/theme";
 import DitherBanner from "./DitherBanner";
 import LabsIntro from "./LabsIntro";
 import { ArrowIcon, GitHubIcon, LabsIcon, XIcon } from "./LabsIcons";
-import "@/components/library/library.css";
+import "@/components/catalog/library.css";
 import "./shadcn-labs.css";
 
 /*

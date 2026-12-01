@@ -2,8 +2,8 @@
 
 import { useId, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion, type Transition } from "motion/react";
-import CodeBlock, { type CodePane } from "../library/CodeBlock";
-import { useCopy } from "../library/useCopy";
+import CodeBlock, { type CodePane } from "@/components/catalog/CodeBlock";
+import { useCopy } from "@/components/catalog/useCopy";
 import { IconCheck, IconCopy } from "./icons";
 import type { BlockDocs as Docs } from "@/lib/blockDocs";
 import type { Block } from "@/lib/blocks";

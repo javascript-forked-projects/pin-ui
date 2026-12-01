@@ -1,12 +1,12 @@
 "use client";
 
 import { motion, useReducedMotion } from "motion/react";
-import PageBar from "../PageBar";
+import PageBar from "@/components/site/PageBar";
 import SiteFooter from "./SiteFooter";
 import TestimonialCard from "./TestimonialCard";
 import { TESTIMONIALS } from "@/lib/testimonials";
 import { softSpring } from "@/lib/motion";
-import "../library/library.css";
+import "@/components/catalog/library.css";
 
 /**
  * Every testimonial, on a page of its own — where the landing row's "View all"

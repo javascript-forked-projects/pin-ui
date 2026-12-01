@@ -6,8 +6,8 @@ import { AnimatePresence, LayoutGroup, motion, useReducedMotion, type Transition
 import BlocxMark from "./BlocxMark";
 import BlocxFooter from "./BlocxFooter";
 import GitHubStars from "../hero/GitHubStars";
-import CodeBlock, { type CodePane } from "../library/CodeBlock";
-import { useCopy } from "../library/useCopy";
+import CodeBlock, { type CodePane } from "@/components/catalog/CodeBlock";
+import { useCopy } from "@/components/catalog/useCopy";
 import { useSaved } from "./useSaved";
 import BlockDocs, { InstallPill, type BlockDocsMeta } from "./BlockDocs";
 import type { BlockDocs as Docs } from "@/lib/blockDocs";

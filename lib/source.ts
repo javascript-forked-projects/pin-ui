@@ -13,18 +13,20 @@ import path from "node:path";
 const LIBRARY_DIR = path.join(process.cwd(), "components", "library");
 
 /**
- * Read one of the library's own source files as text.
+ * Read one of a library component's own source files as text.
  *
- * The component pages show their source this way rather than keeping a second
- * copy of the code in a string, so the snippet on the page cannot drift from
- * the component running above it. Every one of those pages is prerendered, so
- * this runs during `next build` and never on a request.
+ * Every component lives in its own folder, components/library/<slug>/, with
+ * all of its files side by side. The component pages show their source this
+ * way rather than keeping a second copy of the code in a string, so the
+ * snippet on the page cannot drift from the component running above it. Every
+ * one of those pages is prerendered, so this runs during `next build` and
+ * never on a request.
  */
-export async function readLibrarySource(file: string): Promise<string> {
-  if (!/^[\w.-]+\.(tsx|ts|css)$/.test(file) || file.includes("..")) {
-    throw new Error(`readLibrarySource: not a library source file: ${file}`);
+export async function readLibrarySource(slug: string, file: string): Promise<string> {
+  if (!/^[a-z0-9-]+$/.test(slug) || !/^[\w.-]+\.(tsx|ts|css)$/.test(file) || file.includes("..")) {
+    throw new Error(`readLibrarySource: not a library source file: ${slug}/${file}`);
   }
-  return readFile(path.join(LIBRARY_DIR, file), "utf8");
+  return readFile(path.join(LIBRARY_DIR, slug, file), "utf8");
 }
 
 /** The one directory a block page is allowed to read from, spelled out for the same reason. */

@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import SiteFooter from "../hero/SiteFooter";
-import MobileMenu from "../MobileMenu";
+import MobileMenu from "@/components/site/MobileMenu";
 import SmoothScroll from "../hero/SmoothScroll";
 import "@/app/hero.css";
 import "@/app/sections.css";

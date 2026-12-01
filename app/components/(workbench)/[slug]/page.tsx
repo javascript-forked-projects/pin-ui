@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { type CodePane } from "@/components/library/CodeBlock";
-import WorkbenchStage from "@/components/library/WorkbenchStage";
+import { type CodePane } from "@/components/catalog/CodeBlock";
+import WorkbenchStage from "@/components/catalog/WorkbenchStage";
 import { LIBRARY } from "@/components/library/registry";
 import { fullBySlug } from "@/components/library/registry-docs";
 import { readLibrarySource } from "@/lib/source";
@@ -42,7 +42,7 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
     entry.files.map(async (file) => ({
       name: file.name,
       lang: file.lang,
-      code: await readLibrarySource(file.name),
+      code: await readLibrarySource(entry.slug, file.name),
     })),
   );
 

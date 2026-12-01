@@ -5,11 +5,11 @@ import { type ReactNode, useEffect, useLayoutEffect, useRef, useState } from "re
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, useReducedMotion } from "motion/react";
-import ThemeMark from "../ThemeMark";
-import MobileMenu from "../MobileMenu";
-import ThemeHint from "../ThemeHint";
+import ThemeMark from "@/components/site/ThemeMark";
+import MobileMenu from "@/components/site/MobileMenu";
+import ThemeHint from "@/components/site/ThemeHint";
 import { softSpring } from "@/lib/motion";
-import { LIBRARY, byCategory } from "./registry";
+import { LIBRARY, byCategory } from "@/components/library/registry";
 import CreatorDot from "./CreatorDot";
 import "@/app/hero.css";
 import "./workbench.css";

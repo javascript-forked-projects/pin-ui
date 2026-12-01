@@ -1,17 +1,17 @@
 "use client";
 
-import BlocksLink from "../BlocksLink";
+import BlocksLink from "@/components/site/BlocksLink";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import HeroWall from "./HeroWall";
 import HeroMascot from "./HeroMascot";
 import PinterestPeek from "./PinterestPeek";
 import GitHubStars from "./GitHubStars";
-import ThemeMark from "../ThemeMark";
+import ThemeMark from "@/components/site/ThemeMark";
 import { LabsIcon } from "../labs/LabsIcons";
 import SponsorNavLink from "@/sponsor/SponsorNavLink";
-import MobileMenu from "../MobileMenu";
-import ThemeHint from "../ThemeHint";
+import MobileMenu from "@/components/site/MobileMenu";
+import ThemeHint from "@/components/site/ThemeHint";
 import { softSpring } from "@/lib/motion";
 import { useRailed } from "./useRailed";
 

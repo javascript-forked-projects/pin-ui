@@ -7,13 +7,15 @@
  * whole, so it carries nothing else. Each entry's long half — its
  * description, props table, usage and how-it-works paragraphs, and the
  * `files` the component page reads off disk — lives in registry-docs.ts,
- * which only the server reads. Add a component by adding its entry here and
- * its docs there, under the same slug.
+ * which only the server reads. Add a component by putting its files in
+ * components/library/<slug>/, its entry here and its docs there, all under
+ * the same slug.
  */
 
 export type SourceFile = {
   /**
-   * The file's name inside `components/library`. It is both what the tab is
+   * The file's name inside the component's own folder,
+   * `components/library/<slug>/`. It is both what the tab is
    * called and what is read off disk at build time — the two cannot drift,
    * because there is only one of them.
    */
@@ -137,6 +139,55 @@ export type Entry = {
 };
 
 const ENTRIES: Entry[] = [
+  {
+    slug: "cloth-select",
+    category: "controls",
+    name: "Cloth Select",
+    /* a recording of the live select in its dark theme: the menu falling open, a pick, a pull on the cloth, and closing */
+    clip: "/clips/loop/cloth-select.mp4",
+    /* the loop's own first frame: the select shut */
+    poster: "/clips/loop/cloth-select.jpg",
+    sound: false,
+    /* cut close round the select in the encode, with room for the cloth to swing: no zoom needed */
+    zoom: 1,
+    stage: "#fafafa",
+    stageDark: "#0b0c10",
+    clipStage: "#090a0f",
+    /* the cloth swings and stretches past the menu's edges: the stage shows it rather than scrolling to it */
+    spill: true,
+  },
+  {
+    slug: "boarding-pass",
+    category: "cards",
+    name: "Boarding Pass",
+    /* a recording of the live pass, one full cycle: the tear, the particles, the takeoff and a new pass printed (15s) */
+    clip: "/clips/loop/boarding-pass.mp4",
+    /* the loop's own first frame: the pass, untorn */
+    poster: "/clips/loop/boarding-pass.jpg",
+    sound: true,
+    /* the plane flies the whole frame, so the recording stays wide: 1.15 brings the pass forward without losing the takeoff */
+    zoom: 1.15,
+    stage: "#f4f4f5",
+    stageDark: "#1f1f1f",
+    clipStage: "#1f1f1f",
+    /* the stub is pulled well past the pass: the stage shows it rather than scrolling to it */
+    spill: true,
+  },
+  {
+    slug: "unfold",
+    category: "cards",
+    name: "Unfold",
+    /* a recording of the Portals book, room by room: Overworld, the Nether, the End and the Deep Dark. Cut 1s in, past the swap from Biomes, so the loop never flashes light */
+    clip: "/clips/loop/unfold.mp4",
+    /* the loop's own first frame: the Overworld folding open */
+    poster: "/clips/loop/unfold.jpg",
+    sound: false,
+    zoom: 1,
+    stage: "#e9e6dc",
+    clipStage: "#17141f",
+    /* a scene: the book, its table and its controls fill the whole stage */
+    fill: true,
+  },
   {
     slug: "cover-drop",
     category: "controls",

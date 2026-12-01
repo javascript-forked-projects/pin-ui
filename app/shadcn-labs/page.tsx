@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import ShadcnLabs from "@/components/labs/ShadcnLabs";
-import NoFlashScript from "@/components/NoFlashScript";
+import NoFlashScript from "@/components/site/NoFlashScript";
 import { INTRO_SCRIPT } from "@/components/labs/intro";
 
 export const metadata: Metadata = {

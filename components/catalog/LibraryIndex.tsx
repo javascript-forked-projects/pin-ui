@@ -2,15 +2,15 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import BlocksLink from "@/components/BlocksLink";
+import BlocksLink from "@/components/site/BlocksLink";
 import { motion, useReducedMotion } from "motion/react";
-import ThemeMark from "../ThemeMark";
+import ThemeMark from "@/components/site/ThemeMark";
 import SponsorNavLink from "@/sponsor/SponsorNavLink";
-import MobileMenu from "../MobileMenu";
-import ThemeHint from "../ThemeHint";
+import MobileMenu from "@/components/site/MobileMenu";
+import ThemeHint from "@/components/site/ThemeHint";
 import SiteFooter from "../hero/SiteFooter";
 import ComponentCard from "./ComponentCard";
-import { LIBRARY, byCategory, type Entry } from "./registry";
+import { LIBRARY, byCategory, type Entry } from "@/components/library/registry";
 import { LINKS } from "@/lib/links";
 import { softSpring } from "@/lib/motion";
 import "./library.css";

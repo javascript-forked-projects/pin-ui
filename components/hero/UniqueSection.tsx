@@ -3,7 +3,7 @@
 import type React from "react";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import ComponentCard from "../library/ComponentCard";
+import ComponentCard from "@/components/catalog/ComponentCard";
 import ViewAllCard from "./ViewAllCard";
 import { LANDING_SHOWN, LIBRARY } from "../library/registry";
 import { BLOCKS, BLOCK_THUMB_SIZES, blockThumbSrcSet, type Block } from "@/lib/blocks";

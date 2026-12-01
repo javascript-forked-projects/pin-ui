@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
-import ThemeHint from "../ThemeHint";
+import ThemeHint from "@/components/site/ThemeHint";
 import { usePinTheme } from "@/lib/theme";
 import { softSpring } from "@/lib/motion";
 import { BLOCX_STAR } from "./icons";

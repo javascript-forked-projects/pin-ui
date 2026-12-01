@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import WorkbenchShell from "@/components/library/WorkbenchShell";
+import WorkbenchShell from "@/components/catalog/WorkbenchShell";
 
 /**
  * The sidebar lives in the layout so that it survives navigation between

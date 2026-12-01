@@ -74,6 +74,10 @@ const FACES: Record<string, string | null> = {
   "presence-cards": "Inter (300 to 700)",
   "sling-slider": "Inter (400) for the reading and the hint",
   "cover-drop": "Inter (500) for the label and the switch",
+  "cloth-select": "Inter (400)",
+  "boarding-pass":
+    "Roboto Condensed (400, 500 and 700). The stylesheet reads --font-roboto-condensed when it is set, as next/font sets it, and otherwise falls back to a face named \"Roboto Condensed\" — load it either way, since the canvas the particles are sampled from prints in the same face",
+  unfold: "the Minecraft typeface (from the typeface-minecraft package), which the stylesheet loads from /library/unfold/minecraft.woff2 and .woff",
   "reader-card":
     "Newsreader (variable, with its optical-size axis, and italic) for the titles and the reader, Times New Roman for the card's excerpt (Tinos where it is missing) and Inter for the small labels. The stylesheet reads --font-newsreader and --font-tinos when they are set, as next/font sets them, and otherwise falls back to faces named \"Newsreader\" and \"Tinos\"",
   "copy-paste-pad": "Inter (400 and 500) for the overlays, with Varela Round for the keycap legends (Arial Rounded where it is missing)",
@@ -203,6 +207,27 @@ function docsFor(entry: FullEntry): string {
     );
   }
 
+  if (entry.slug === "cloth-select") {
+    lines.push(
+      "",
+      "cloth-select-engine.ts is the cloth simulation and its WebGL renderer, and must sit beside the component. The falling menu is a rasterised copy of the real one, painted from its computed styles, so restyle it in cloth-select.css and the cloth follows. Without WebGL, or with reduced motion, it opens and closes without the cloth.",
+    );
+  }
+
+  if (entry.slug === "boarding-pass") {
+    lines.push(
+      "",
+      "boarding-pass-tear.tsx, -layout.ts, -flight.ts and -sound.ts must sit beside the component. The flight is three.js, imported when the pass mounts so it is ready before the tear; its canvas is fixed to the viewport and appended to <body>, so the plane can fly over the whole page. The sound is synthesised with Web Audio and only answers the visitor's own gestures; pass sound={false} to silence it.",
+    );
+  }
+
+  if (entry.slug === "unfold") {
+    lines.push(
+      "",
+      "The font is not part of this package: copy minecraft.woff2 and minecraft.woff from https://github.com/shadcn-labs/Pin-UI/tree/main/public/library/unfold into public/library/unfold in your project, or change the @font-face at the top of unfold.css. Every unfold-*.ts file must sit beside Unfold.tsx. It needs @react-three/fiber and @react-three/drei. Built on unfold by Dakshi (MIT): https://github.com/Dksie09/unfold — a fan piece, not affiliated with Mojang or Microsoft.",
+    );
+  }
+
   if (entry.slug === "task-card") {
     lines.push(
       "",
@@ -229,7 +254,7 @@ export async function buildRegistryItem(entry: FullEntry): Promise<RegistryItem>
         target,
         /* only the .tsx is a component; the stylesheet is carried alongside it */
         type: file.lang === "tsx" ? "registry:component" : "registry:file",
-        content: await readLibrarySource(file.name),
+        content: await readLibrarySource(entry.slug, file.name),
       };
     }),
   );

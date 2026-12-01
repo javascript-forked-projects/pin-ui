@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import PageBar from "@/components/PageBar";
+import PageBar from "@/components/site/PageBar";
 import SiteFooter from "@/components/hero/SiteFooter";
 import { LINKS } from "@/lib/links";
 import "@/app/hero.css";
 import "@/app/sections.css";
-import "@/components/library/library.css";
+import "@/components/catalog/library.css";
 import "./sponsor-page.css";
 
 export const metadata: Metadata = {

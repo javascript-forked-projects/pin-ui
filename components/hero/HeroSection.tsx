@@ -4,6 +4,7 @@ import BlocksLink from "../BlocksLink";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import HeroWall from "./HeroWall";
+import HeroMascot from "./HeroMascot";
 import PinterestPeek from "./PinterestPeek";
 import GitHubStars from "./GitHubStars";
 import ThemeMark from "../ThemeMark";
@@ -154,6 +155,9 @@ export default function HeroSection() {
             <span className="hero__stampLabel">Browse Components</span>
           </motion.a>
         </div>
+
+        {/* Claudie hops along the frame's foot; a click visits claudie.pinui.xyz */}
+        <HeroMascot />
       </div>
     </main>
   );
